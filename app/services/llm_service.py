@@ -1,6 +1,6 @@
 """
 DataMind Agent — Elite LLM Service
-5-provider failover: Claude Sonnet 4 → GPT-4o → Gemini 2.0 Flash → Command R+ → Mistral Large
+5-provider failover: Gemini 3.8 Flash → Claude Sonnet 4 → GPT-4o → Groq → Mistral Large
 Injects pre-computed statistical evidence into every prompt.
 """
 from __future__ import annotations
@@ -156,7 +156,7 @@ class EliteLLMService:
     """
     Elite LLM service with automatic failover across 5 providers.
     Injects pre-computed statistical evidence into every prompt.
-    Priority: Claude Sonnet 4 → GPT-4o → Gemini 2.0 Flash → Command R+ → Mistral Large
+    Priority: Gemini 3.8 Flash → Claude Sonnet 4 → GPT-4o → Groq → Mistral Large
     """
 
     async def chat(
@@ -403,9 +403,9 @@ class EliteLLMService:
         # backstops. A provider with no key is filtered out below, so a missing
         # key costs no time.
         all_providers = [
+            (LLMProvider.gemini,    self._gemini,    "Gemini 3.8 Flash", gemini_model,               _key("GOOGLE_API_KEY", "GEMINI_API_KEY")),
             (LLMProvider.anthropic, self._anthropic, "Claude Sonnet 4",  "claude-sonnet-4-20250514", _key("ANTHROPIC_API_KEY")),
             (LLMProvider.openai,    self._openai,    "GPT-4o",           "gpt-4o",                   _key("OPENAI_API_KEY")),
-            (LLMProvider.gemini,    self._gemini,    "Gemini 3.8 Flash", gemini_model,               _key("GOOGLE_API_KEY", "GEMINI_API_KEY")),
             ("groq",                self._groq,      "Llama 3.3 70B",    "llama-3.3-70b-versatile",  _key("GROQ_API_KEY")),
             (LLMProvider.mistral,   self._mistral,   "Mistral Large",    "mistral-large-latest",      _key("MISTRAL_API_KEY")),
             (LLMProvider.cohere,    self._cohere,    "Command R+",       "command-r-plus",            _key("COHERE_API_KEY")),
