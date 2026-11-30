@@ -174,7 +174,7 @@ class AuthService:
             return {"success": True, "token": make_token(uid, "guest", GUEST_DAYS),
                     "user": {"id": uid, "name": "Guest", "is_guest": True, "role": "guest"},
                     "ephemeral": True}
-        doc = {"_id": uid, "email": None, "name": "Guest", "password": None,
+        doc = {"_id": uid, "email": f"{uid}@guest.invalid", "name": "Guest", "password": None,
                "role": "guest", "is_guest": True, "created_at": now()}
         await users.insert_one(doc)
         return {"success": True, "token": make_token(uid, "guest", GUEST_DAYS),
