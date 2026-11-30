@@ -73,7 +73,7 @@ class PipelineStep(BaseModel):
 class AnalysisRequest(BaseModel):
     query:               str
     industry:            Industry            = Industry.general
-    provider:            LLMProvider         = LLMProvider.groq
+    provider:            LLMProvider         = LLMProvider.gemini
     model:               Optional[str]       = None
     inline_data:         Optional[list[dict]] = None
     enable_viz:          bool                = True
@@ -119,7 +119,7 @@ class ChatResponse(BaseModel):
 class PipelineRunRequest(BaseModel):
     steps: list[dict] = Field(default_factory=list)
     industry: Industry = Industry.general
-    provider: LLMProvider = LLMProvider.groq
+    provider: LLMProvider = LLMProvider.gemini
     inline_data: Optional[list[dict]] = None
 
 
