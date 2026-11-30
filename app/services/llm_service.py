@@ -435,7 +435,7 @@ class EliteLLMService:
         client = anthropic.AsyncAnthropic(api_key=settings.ANTHROPIC_API_KEY)
         r = await client.messages.create(
             model=model, max_tokens=max_tokens,
-            temperature=temperature, system=system, messages=messages,
+            system=system, messages=messages,
         )
         return r.content[0].text, r.usage.input_tokens + r.usage.output_tokens
 
