@@ -393,7 +393,7 @@ class EliteLLMService:
                     return v
             return None
 
-        gemini_model = os.getenv("GEMINI_MODEL") or "gemini-2.0-flash"
+        gemini_model = os.getenv("GEMINI_MODEL") or "gemini-3.8-flash"
         # Order: strongest AVAILABLE first. Gemini leads (fast, strong, key
         # known good), then OpenAI, then Groq and Mistral as fast backstops.
         # Anthropic/Cohere stay defined so they're used automatically if a key
@@ -405,7 +405,7 @@ class EliteLLMService:
         all_providers = [
             (LLMProvider.anthropic, self._anthropic, "Claude Sonnet 4",  "claude-sonnet-4-20250514", _key("ANTHROPIC_API_KEY")),
             (LLMProvider.openai,    self._openai,    "GPT-4o",           "gpt-4o",                   _key("OPENAI_API_KEY")),
-            (LLMProvider.gemini,    self._gemini,    "Gemini 2.0 Flash", gemini_model,               _key("GOOGLE_API_KEY", "GEMINI_API_KEY")),
+            (LLMProvider.gemini,    self._gemini,    "Gemini 3.8 Flash", gemini_model,               _key("GOOGLE_API_KEY", "GEMINI_API_KEY")),
             ("groq",                self._groq,      "Llama 3.3 70B",    "llama-3.3-70b-versatile",  _key("GROQ_API_KEY")),
             (LLMProvider.mistral,   self._mistral,   "Mistral Large",    "mistral-large-latest",      _key("MISTRAL_API_KEY")),
             (LLMProvider.cohere,    self._cohere,    "Command R+",       "command-r-plus",            _key("COHERE_API_KEY")),
